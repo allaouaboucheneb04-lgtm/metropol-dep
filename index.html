@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Métropole DEP | Boutique électroménager</title>
+  <meta name="description" content="Boutique moderne pour vendre des séchoirs, cafetières et électroménagers avec inventaire synchronisé en ligne." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>Métropole DEP</h1>
+          <p>Boutique luxe & moderne</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#boutique">Boutique</a>
+        <a href="#comment">Commande</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <button id="openCartBtn" class="cart-btn">Panier <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Électroménagers haut de gamme</span>
+          <h2>Vendez vos produits avec une image <span>premium</span>.</h2>
+          <p>Découvrez notre sélection de petits électroménagers modernes. Le stock est synchronisé en ligne et les commandes peuvent être enregistrées automatiquement.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#boutique">Voir la boutique</a>
+            <a class="btn btn-outline" href="tel:+15794216166">Appeler 579 421 6166</a>
+          </div>
+          <div class="hero-points">
+            <span>✔ Inventaire en ligne</span>
+            <span>✔ Commandes centralisées</span>
+            <span>✔ Admin sécurisé Firebase</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="floating-card">
+            <p class="small-title">Produits vedettes</p>
+            <div class="mini-product"><span>Séchoir Signature Pro</span><strong>149,99 $</strong></div>
+            <div class="mini-product"><span>Cafetière Élégance Brew</span><strong>99,99 $</strong></div>
+            <div class="mini-product"><span>Bouilloire Gold Touch</span><strong>59,99 $</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="badge dark">Nos catégories</span>
+          <h3>Des produits pour la maison moderne</h3>
+          <p>Ajoutez facilement vos propres annonces depuis le panneau admin.</p>
+        </div>
+        <div class="category-grid">
+          <article>☕ Cuisine</article>
+          <article>💨 Beauté</article>
+          <article>🧹 Entretien</article>
+          <article>🏠 Maison</article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boutique">
+      <div class="container">
+        <div class="shop-header section-title left">
+          <div>
+            <span class="badge dark">Boutique</span>
+            <h3>Produits disponibles</h3>
+            <p>Stock affiché en temps réel.</p>
+          </div>
+          <input id="searchInput" type="text" placeholder="Rechercher un produit..." />
+        </div>
+        <div id="loadingProducts" class="loading-box">Chargement des produits...</div>
+        <div id="productsGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="comment">
+      <div class="container banner-box">
+        <div>
+          <span class="badge dark">Comment commander</span>
+          <h3>Ajoutez vos produits au panier</h3>
+          <p>Le client remplit ses coordonnées, la commande est enregistrée dans Firebase, et un récapitulatif peut aussi s’ouvrir par email.</p>
+        </div>
+        <a class="btn btn-gold" href="#contact">Nous joindre</a>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container about-grid">
+        <div>
+          <span class="badge">Contact</span>
+          <h3>Une boutique pensée pour inspirer confiance</h3>
+          <p class="muted-paragraph">Téléphone : 579 421 6166</p>
+          <p class="muted-paragraph">Vous pouvez remplacer l’email de commande dans le fichier de configuration.</p>
+        </div>
+        <div class="about-card">
+          <div><strong>Téléphone</strong><span><a href="tel:+15794216166">579 421 6166</a></span></div>
+          <div><strong>Email boutique</strong><span id="storeEmailText">contact@metropoledep.com</span></div>
+          <div><strong>Administration</strong><span><a href="admin.html">Ouvrir l’espace admin</a></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Métropole DEP</h4>
+        <p>Site e-commerce luxe et moderne avec inventaire synchronisé.</p>
+      </div>
+      <div>
+        <h5>Navigation</h5>
+        <a href="#boutique">Boutique</a><br>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h5>Admin</h5>
+        <a href="admin.html">Gestion des produits</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="overlay" class="overlay"></div>
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Votre panier</h3>
+      <button id="closeCartBtn" aria-label="Fermer">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">0,00 $</strong></div>
+      <input id="customerName" type="text" placeholder="Nom complet" />
+      <input id="customerPhone" type="text" placeholder="Téléphone" />
+      <input id="customerEmail" type="email" placeholder="Email" />
+      <textarea id="customerNotes" rows="4" placeholder="Détails supplémentaires"></textarea>
+      <button id="submitOrderBtn" class="btn btn-gold full">Envoyer la commande</button>
+      <a id="emailOrderBtn" class="btn btn-outline full" href="#">Ouvrir l’email</a>
+      <p id="orderMessage" class="status-text"></p>
+    </div>
+  </aside>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

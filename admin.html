@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Métropole DEP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>Métropole DEP</h1>
+          <p>Administration Firebase</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Retour au site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <section class="section">
+      <div class="container admin-layout single-column">
+        <div class="admin-card" id="authCard">
+          <span class="badge">Connexion admin</span>
+          <h2>Espace administrateur</h2>
+          <p class="muted-text">Connectez-vous avec votre email et mot de passe Firebase.</p>
+          <form id="loginForm" class="admin-form">
+            <label for="adminEmail">Email admin</label>
+            <input id="adminEmail" type="email" placeholder="admin@metropoledep.com" required>
+            <label for="adminPassword">Mot de passe</label>
+            <input id="adminPassword" type="password" placeholder="••••••••" required>
+            <div class="form-actions">
+              <button class="btn btn-gold" type="submit">Se connecter</button>
+              <button class="btn btn-outline" type="button" id="seedAdminBtn">Créer le premier admin</button>
+            </div>
+          </form>
+          <p id="authMessage" class="status-text"></p>
+        </div>
+
+        <div class="admin-card hidden" id="dashboardCard">
+          <div class="dashboard-header">
+            <div>
+              <span class="badge">Tableau de bord</span>
+              <h2>Produits et commandes</h2>
+              <p class="muted-text">Gérez les annonces, l’inventaire et les commandes.</p>
+            </div>
+            <button id="logoutBtn" class="btn btn-outline">Déconnexion</button>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <form id="productForm" class="admin-form product-form-grid">
+            <input type="hidden" id="productId">
+            <div>
+              <label for="productName">Nom du produit</label>
+              <input id="productName" type="text" required>
+            </div>
+            <div>
+              <label for="productCategory">Catégorie</label>
+              <input id="productCategory" type="text" required>
+            </div>
+            <div>
+              <label for="productPrice">Prix ($)</label>
+              <input id="productPrice" type="number" min="0" step="0.01" required>
+            </div>
+            <div>
+              <label for="productStock">Inventaire</label>
+              <input id="productStock" type="number" min="0" step="1" required>
+            </div>
+            <div>
+              <label for="productIcon">Emoji / icône</label>
+              <input id="productIcon" type="text" placeholder="☕">
+            </div>
+            <div>
+              <label for="productImage">URL image</label>
+              <input id="productImage" type="url" placeholder="https://...">
+            </div>
+            <div class="full-span">
+              <label for="productDescription">Description</label>
+              <textarea id="productDescription" rows="4" required></textarea>
+            </div>
+            <div class="form-actions full-span">
+              <button type="submit" class="btn btn-gold">Enregistrer</button>
+              <button type="button" class="btn btn-outline" id="resetFormBtn">Nouveau produit</button>
+            </div>
+          </form>
+
+          <p id="productMessage" class="status-text"></p>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Produit</th>
+                  <th>Catégorie</th>
+                  <th>Prix</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTable"></tbody>
+            </table>
+          </div>
+
+          <div class="section-title left admin-subtitle">
+            <span class="badge dark">Commandes</span>
+            <h3>Commandes reçues</h3>
+            <p>Les nouvelles commandes enregistrées depuis le site apparaissent ici.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>Détails</th>
+                  <th>Total</th>
+                  <th>Statut</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="admin-firebase.js"></script>
+</body>
+</html>
